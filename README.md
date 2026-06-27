@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShemIndex
 
-## Getting Started
+Sacred names index: Hebrew and Greek forms, plain-language meanings, scholarly deep dives, and scripture references across the Old Testament, New Testament, Torah, Book of Mormon, Doctrine and Covenants, Pearl of Great Price, Joseph Smith Translation, and Dead Sea Scrolls.
 
-First, run the development server:
+## Stack
+
+- **Next.js** (App Router) on **Vercel**
+- **Tailwind CSS** — warm parchment desktop-first UI
+- **Supabase** (optional) — Postgres when you want a live database
+- **Local seed JSON** — works out of the box without Supabase
+
+## Quick start
 
 ```bash
+npm install
+npm run seed        # regenerate data/seed/names.json from CSVs
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run seed` | Build seed JSON from `data/raw` CSVs |
+| `npm run seed:supabase` | Push seed JSON to Supabase (requires env) |
 
-## Learn More
+## Data sources
 
-To learn more about Next.js, take a look at the following resources:
+- [BradyStephenson/bible-data](https://github.com/bradystephenson/bible-data)
+- [Book of Mormon Onomasticon](https://onoma.lib.byu.edu/) (research reference)
+- [DAHPN](https://www.dahpn.gwi.uni-muenchen.de/) (Dead Sea Scrolls / epigraphic)
+- Curated LDS scripture tie-ins (original summaries)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Place CSV files in `data/raw/` then run `npm run seed`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Supabase setup
 
-## Deploy on Vercel
+1. Create a Supabase project
+2. Run `supabase/migrations/001_initial_schema.sql` in the SQL editor
+3. Copy `.env.example` to `.env.local` and fill in keys
+4. Run `npm run seed:supabase`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy to Vercel
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repo to GitHub
+2. Import project in [Vercel](https://vercel.com)
+3. Set environment variables from `.env.example`
+4. Deploy
+
+The app reads from `data/seed/names.json` at build/runtime — no database required for the first deploy.
+
+## Admin
+
+Visit `/admin` with `ADMIN_EMAIL` and `ADMIN_PASSWORD` set. Edits save to `data/seed/names.json` in development; use Supabase for production persistence.
+
+## License
+
+Summaries are original. Attribute underlying datasets on the Sources page.
